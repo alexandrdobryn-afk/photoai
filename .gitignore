@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js
+.next/
+frontend/.next/
+out/
+frontend/out/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.production.example
+frontend/.env.local
+frontend/.env.*.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+!frontend/.env.example
+!frontend/.env.production.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime data and model artifacts
+models/
+backend/models/
+data/
+storage/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e8e8ed;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #2c2c38; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d3d58; }
+
+/* Selection */
+::selection { background: rgba(232,255,71,0.2); color: #e8ff47; }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink-900 font-semibold rounded-lg
+           hover:bg-accent-dim transition-all duration-200 active:scale-95 font-body;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-surface-3 text-ink-100 font-medium rounded-lg
+           border border-surface-4 hover:border-accent/30 hover:bg-surface-4 transition-all duration-200 font-body;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-ink-300 hover:text-ink-100
+           hover:bg-surface-2 rounded-lg transition-all duration-200 font-body;
+  }
+
+  .card {
+    @apply bg-surface-1 border border-surface-3 rounded-xl p-6;
+  }
+
+  .card-hover {
+    @apply card hover:border-surface-4 hover:bg-surface-2 transition-all duration-200 cursor-pointer;
+  }
+
+  .input {
+    @apply w-full bg-surface-2 border border-surface-3 rounded-lg px-4 py-3
+           text-ink-100 placeholder-ink-400 font-body text-sm
+           focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink-300 mb-2 font-body;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium font-mono;
+  }
+
+  .badge-success {
+    @apply badge bg-green-500/10 text-green-400 border border-green-500/20;
+  }
+
+  .badge-pending {
+    @apply badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+
+  .badge-error {
+    @apply badge bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-bold text-ink-50;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-accent-dim bg-clip-text text-transparent;
+  }
+
+  .skeleton {
+    @apply bg-surface-3 rounded animate-pulse;
+    background: linear-gradient(90deg, #22222c 25%, #2c2c38 50%, #22222c 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+}
